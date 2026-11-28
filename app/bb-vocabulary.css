@@ -1,0 +1,55 @@
+/* Material coverage and focused vocabulary recall use the journal's existing palette. */
+.bb-coverage{padding:20px 0;
+  border-bottom:1px solid var(--line,#c8c4b9);
+  margin-bottom:16px}
+.bb-coverage h3{font-size:25px;
+  margin:8px 0}
+.bb-coverage progress{display:block;
+  width:100%;
+  height:7px;
+  accent-color:var(--cobalt,#294ead)}
+.bb-coverage small{line-height:1.8;
+  opacity:.75}
+.bb-quota{display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:16px 0}
+.bb-quota>div{padding:14px;
+  border:1px solid var(--line,#c8c4b9);
+  display:grid;
+  gap:6px}
+.bb-tabs{flex-wrap:wrap;
+  margin:20px 0}
+.bb-tabs button{flex:1 1 140px}
+.bb-recall{display:grid;
+  gap:12px;
+  text-align:left;
+  margin:24px 0;
+  font-size:13px}
+.bb-recall input{padding:12px;
+  width:100%;
+  border:1px solid var(--line,#c8c4b9);
+  background:transparent;
+  color:inherit}
+.bb-pairs{text-align:left;
+  border-top:1px solid var(--line,#c8c4b9);
+  margin-top:24px;
+  padding-top:16px}
+.bb-pairs>p{font-size:12px;
+  line-height:1.8;
+  opacity:.7}
+.bb-pairs>div{display:grid;
+  grid-template-columns:minmax(100px,1fr) 2fr;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line,#c8c4b9)}
+.bb-origins{text-align:left;
+  font-size:12px;
+  margin-top:24px;
+  opacity:.75}
+.bb-origins p{line-height:1.7;
+  overflow-wrap:anywhere}
+@media(max-width:520px){.bb-quota{grid-template-columns:1fr}
+.bb-pairs>div{grid-template-columns:1fr}
+}
+

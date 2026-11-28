@@ -1,0 +1,11 @@
+import './theme.css';
+import {createRoot} from 'react-dom/client';
+import Journal from '../app/journal';
+import ReadingDesk from '../app/reading/reading-desk';
+import Settings from './settings';
+import './offline.css';
+const params=new URLSearchParams(location.search);
+const route=location.pathname.replace(/\/+$/,'').split('/').at(-1);
+const view=params.get('view');
+const initial=route==='exam'?'exam':['cover','today','practice','review','journey','library'].includes(view||'')?view:'cover';
+createRoot(document.getElementById('root')!).render(route==='reading'?<ReadingDesk/>:route==='settings'?<Settings/>:<Journal initialView={initial as 'cover'}/>);

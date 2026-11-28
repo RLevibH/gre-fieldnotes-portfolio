@@ -1,0 +1,21 @@
+import type {Metadata} from 'next';
+import './globals.css';
+import './question-media.css';
+import './travel-theme.css';
+import './readability.css';
+import './day-night.css';
+import './deepseek.css';
+import './score-timing.css';
+import './vocabulary.css';
+import './quiet-layout.css';
+import './atlas-style.css';
+import './cover-layout.css';
+import './pv-style.css';
+import './bb-vocabulary.css';
+import './exam-style.css';
+import './layered-motion.css';
+import './exam-page.css';
+import {THEME_BOOTSTRAP} from '../lib/theme';
+export const metadata:Metadata={title:'GRE 行记 · 公开备考工具',description:'公开可访问的 GRE 备考行记，学习记录独立保存。10 词启动、每日训练、错题回顾与三次考试规划。',manifest:'/manifest.webmanifest',appleWebApp:{capable:true,title:'GRE 行记',statusBarStyle:'default'},icons:{icon:'/favicon.svg',apple:'/icons/app-192.png'}};
+export const viewport={themeColor:'#3a5bc2'};
+export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="zh-CN" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:THEME_BOOTSTRAP}}/></head><body>{children}</body></html>;}

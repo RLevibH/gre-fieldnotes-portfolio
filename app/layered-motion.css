@@ -1,0 +1,38 @@
+/* Separate carry, wrist and tracing layers; all origins use the SVG viewBox. */
+.plate-mechanism,.orbit-rim,.orbit-ticks,.orbit-dots,.orbit-markers,.orbit-inner,.disc-grain{transform-box:view-box;transform-origin:380px 350px}
+.plate-mechanism{animation:mechanism-suspend 18s cubic-bezier(.45,0,.55,1) -6s infinite}
+.orbit-rim{animation:plate-clockwise 120s linear -31s infinite}
+.orbit-ticks{animation:plate-clockwise 80s linear -13s infinite}
+.orbit-dots{animation:plate-anticlockwise 144s linear -29s infinite}
+.orbit-markers{animation:plate-anticlockwise 62s linear -8s infinite}
+.orbit-inner{animation:plate-clockwise 42s linear -11s infinite}
+.disc-grain{opacity:.52}
+.cover-instrument .plate-halo{transform-box:view-box;transform-origin:380px 131px;animation:halo-suspend 10s cubic-bezier(.45,0,.55,1) -3s infinite}
+.plate-halo ellipse:nth-child(2){transform-box:fill-box;transform-origin:center;animation:halo-aperture 13s ease-in-out -5s infinite}
+.cover-instrument .plate-creation-hand,.hand-wrist,.hand-measure{transform-box:view-box}
+.cover-instrument .plate-creation-lower{transform-origin:95px 548px;animation:hand-carry-lower 12s cubic-bezier(.45,0,.55,1) -2s infinite}
+.cover-instrument .plate-creation-upper{transform-origin:639px 110px;animation:hand-carry-upper 14s cubic-bezier(.45,0,.55,1) -8s infinite}
+.plate-creation-lower .hand-wrist{transform-origin:95px 548px;animation:wrist-lower 9s cubic-bezier(.45,0,.55,1) -4s infinite}
+.plate-creation-upper .hand-wrist{transform-origin:639px 110px;animation:wrist-upper 11s cubic-bezier(.45,0,.55,1) -1s infinite}
+.hand-measure{animation:hand-trace 8s ease-in-out -3s infinite}
+.plate-creation-upper .hand-measure{animation-delay:-6s;animation-duration:10s}
+.plate-fragments{transform-box:view-box;transform-origin:380px 350px;animation:fragment-suspend 19s ease-in-out infinite}
+.hand-measure circle{transform-box:fill-box;transform-origin:center;animation:joint-breathe 7s ease-in-out infinite}
+.hand-measure circle:nth-of-type(2n){animation-delay:-3s}
+.hand-measure circle:nth-of-type(3n){animation-delay:-5s}
+.plate-pixels{animation:trace-respire 11s ease-in-out infinite}
+/* Hover never changes animation duration or phase. */
+@keyframes plate-clockwise{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes plate-anticlockwise{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes mechanism-suspend{0%,100%{transform:translate(0,-3px) scaleX(.992) rotate(-1deg)}50%{transform:translate(0,3px) scaleX(1.008) rotate(1deg)}}
+@keyframes halo-suspend{0%,100%{transform:translate(-3px,-5px) rotate(-3deg) scaleY(.94)}50%{transform:translate(3px,5px) rotate(3deg) scaleY(1.06)}}
+@keyframes halo-aperture{0%,100%{transform:scaleY(.95)}50%{transform:scaleY(1.06)}}
+@keyframes hand-carry-lower{0%,100%{transform:translate(-5px,6px)}50%{transform:translate(7px,-7px)}}
+@keyframes hand-carry-upper{0%,100%{transform:translate(6px,-5px)}50%{transform:translate(-8px,6px)}}
+@keyframes wrist-lower{0%,100%{transform:rotate(1.4deg)}50%{transform:rotate(-2.6deg)}}
+@keyframes wrist-upper{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes hand-trace{0%,100%{transform:translate(-.7px,.7px)}50%{transform:translate(.7px,-.7px)}}
+@keyframes fragment-suspend{0%,100%{transform:translateY(-2px) rotate(-.6deg)}50%{transform:translateY(3px) rotate(.6deg)}}
+@keyframes joint-breathe{0%,100%{opacity:.45;transform:scale(.97)}50%{opacity:.85;transform:scale(1.035)}}
+@keyframes trace-respire{0%,100%{opacity:.5}50%{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.plate-mechanism,.orbit-rim,.orbit-ticks,.orbit-dots,.orbit-markers,.orbit-inner,.disc-grain,.cover-instrument .plate-halo,.plate-halo ellipse,.cover-instrument .plate-creation-hand,.hand-wrist,.hand-measure,.plate-fragments,.hand-measure circle,.plate-pixels{animation:none!important;transform:none!important}}

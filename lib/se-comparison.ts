@@ -1,0 +1,3 @@
+export const SE_COMPARISON='相似词辨析：优先比较本题正确词对及最易混淆的干扰词。分别说明核心词义、典型使用场景、语体与褒贬色彩、语气强弱、常见搭配和语法限制；无明确差别时直说，不强行制造区别。结合原句解释为何两词都使句意成立，以及为什么看似近义的干扰词不适用。每组给出简短原创英文对比例句和中文解释，指出替换后是语义变化、不地道还是语法错误。词表配对不代表所有语境都可互换；不能只靠找近义词作答。不确定的用法明确标注，不捏造词源或绝对用法规则。';
+export function isSentenceEquivalence(q:{category:string;type:string;options:unknown[];answer:unknown[]}){return q.category==='Verbal'&&q.options.length===6&&q.answer.length===2&&/等价|六选二|sentence equivalence/i.test(q.type);}
+export const WORD_COMPARISON='额外返回comparison字符串（最多1600字），对输入词与提供的关联词逐一作相似词辨析：核心词义、使用场景、语气强弱、褒贬与正式程度、常见搭配及语法限制；给简短原创英文对比例句和中文解释，说明替换是否成立、替换后意义如何变化。关联词只是原资料配对，可能不是同义词，先核对，不强行等同；无明确差别时说明，不确定处标注。按词对分段，不用表格。其余字段各不超过400字。';
