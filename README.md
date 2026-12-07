@@ -1,38 +1,41 @@
 # GRE 行记 · 学习训练与复盘
 
-[在线体验](https://gre-fieldnotes-portfolio.renbaihuilevi.chatgpt.site) ｜ React · TypeScript · Vite
+[在线体验](https://gre-fieldnotes-portfolio.renbaihuilevi.chatgpt.site/) ｜ React · TypeScript · Vite
 
-这是一款把答题记录转化为后续练习的学习工具。进入[体验原创练习]，提交一道题，再到[错题回廊]查看解题思路、补充笔记或重做同类题。学习记录保存在访客自己的浏览器中，不需要账号。
+我做这个网站，最初是因为自己备考时很难开始：哪怕当天留出了时间，坐下来还是要先想背哪些词、做哪组题。所以我把入口做得很简单，先背 10 个词，或者直接开始一组练习。做过的题和遇到的生词都留在浏览器里，下次打开可以接着复习。
 
-## 可以体验什么
+## 可以先试什么
 
-- 每日训练从未做题中抽取；答错或标记不会的题进入复习列表。
-- 54 道原创演示题覆盖语言、阅读与数学。模考按 12、12、15、15 题组成四节，分别计时。
-- 收藏生词、回顾释义、安排复习，并在学习进度页查看实际练习记录。
-- 公开版本仅提供内置解析，无需第三方 AI 密钥。演示题用于体验产品，不用于预测正式考试成绩。
+从首页点「体验原创练习」，选一道六选二，提交后可以看到英文选项对应的中文解析。想看复习流程，可以点一次「我不会」，再去「错题回廊」找到刚才那道题，记下卡在哪里，或者继续练同类题。
 
-## 项目结构
+- 每日训练优先抽没做过的题，做完一组还想继续，可以再加练一组。
+- 展示版有 54 道原创演示题，覆盖语言、阅读和数学。「行旅试炼」可以做一套四节分别计时的完整练习，每节依次为 12、12、15、15 题。
+- 遇到不熟的词可以加入生词本。答题记录和学习进度保存在当前浏览器，不需要注册。
 
-- app/：训练、阅读、模考和学习记录的 React 组件与样式
-- lib/：组卷、评分、去重及复习计划
-- public/：原创示例数据与展示素材
-- offline/、scripts/：静态页面入口和构建工具
-- docs/：已构建的网站，可以直接部署到 GitHub Pages
+公开版使用内置解析，不需要 API 密钥。题目用于体验训练和复盘流程，不用于预测正式考试成绩。
 
 ## 本地运行
 
-安装 Node.js 22.13 或以上版本和 Python 3，在项目目录运行：
+如果只是想在自己电脑上用，下载仓库 ZIP 并解压即可。打开能看到 `README.md` 和 `docs` 的文件夹，在这里运行（需要 Python 3）：
 
-    npm install
-    npm run build
-    npm run preview
+```bash
+python -m http.server 8765 --bind 127.0.0.1 --directory docs
+```
 
-打开 http://localhost:8765 。仅预览已构建的网站时，无需安装 Node 依赖，执行 python -m http.server 8765 --directory docs 即可。
+用浏览器打开 [http://127.0.0.1:8765](http://127.0.0.1:8765)。保持命令窗口打开，结束时按 Ctrl+C。这个版本已经构建好，不需要安装 Node.js，下载后可以断网使用。
 
-## 发布
+## 修改源码
 
-仓库 Settings → Pages → Deploy from a branch → main → /docs → Save。无需配置环境变量。修改源码后再次运行 npm run build，把新的 offline-dist 内容替换至 docs，并提交更新。请保留 docs/.nojekyll。
+页面和样式在 `app/`，组卷、评分和复习逻辑在 `lib/`，演示数据和素材在 `public/`。如果改了源码，再用 Node.js 22.13 或以上版本重新构建：
+
+```bash
+npm install
+npm run build
+npm run preview
+```
+
+预览仍使用 8765 端口，请先关闭之前的本地服务。构建结果在 `offline-dist/`；要更新仓库自带的本地版，把构建结果同步到 `docs/`，保留 `docs/.nojekyll`。用 GitHub Pages 发布时，选择 `main` 分支的 `/docs` 目录。
 
 ## 素材说明
 
-图像署名和授权说明见 public/art-credits.html、public/style-assets/NOTICE.txt，字体许可见 public/fonts/LICENSE.txt。项目与 ETS 无隶属关系。
+[图像署名](public/art-credits.html) · [素材说明](public/style-assets/NOTICE.txt) · [字体许可](public/fonts/LICENSE.txt)。本项目与 ETS 无隶属关系。
