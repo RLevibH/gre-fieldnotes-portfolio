@@ -3,6 +3,7 @@
 [在线体验](https://gre-fieldnotes-portfolio.renbaihuilevi.chatgpt.site/) ｜ React · TypeScript · Vite
 
 我做这个网站，最初是因为自己备考时很难开始，所以我把入口做得很简单，先背 10 个词，或者直接开始一组练习。做过的题和遇到的生词都存储在浏览器里，下次打开可以接着复习。
+目前该项目为精简后的公开体验版本
 
 ## 可以先试什么
 
